@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f1f8ec;
+  --color-brand-100: #dfefd4;
+  --color-brand-600: #036c12;
+  --color-brand-700: #00592b;
+  --color-brand-900: #013a1e;
+  --color-gold-300: #ffd45e;
+  --color-gold-400: #fdc02f;
+  --color-gold-600: #c58a06;
+  --color-accent: #ff6a00;
+  --color-ink: #141112;
+  --color-paper: #fafbf7;
+  --font-sans: "Montserrat Variable", system-ui, sans-serif;
+}
+
+body { background: var(--color-paper); color: var(--color-ink); }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-900; }
+  .btn-gold { @apply btn bg-gold-400 text-ink hover:bg-gold-300; }
+  .btn-ghost { @apply btn border border-brand-700/20 bg-white text-brand-700 hover:bg-brand-50; }
+  .card { @apply rounded-2xl border border-brand-900/10 bg-white p-5 shadow-sm; }
+  .input { @apply mt-1.5 block w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base focus:border-brand-600; }
+  .label { @apply block text-sm font-semibold; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
